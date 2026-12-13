@@ -68,44 +68,45 @@
     .export-sheet-root td {
       padding: 0 !important;
       vertical-align: middle !important;
+      height: 1px !important;
     }
     .cell-vcenter {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      min-height: 36px !important;
-      padding: 6px 8px !important;
-      line-height: 1.25 !important;
-      width: 100% !important;
+      display: table-cell !important;
+      vertical-align: middle !important;
+      text-align: center !important;
+      height: 38px !important;
+      padding: 8px 8px !important;
+      line-height: 1.2 !important;
+      width: 1% !important;
+      white-space: nowrap !important;
     }
     .cell-vleft {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      min-height: 36px !important;
-      padding: 6px 12px !important;
+      display: table-cell !important;
+      vertical-align: middle !important;
+      text-align: left !important;
+      height: 38px !important;
+      padding: 8px 12px !important;
       line-height: 1.25 !important;
       width: 100% !important;
-      text-align: left !important;
     }
     .cell-pdf-vcenter {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      min-height: 27px !important;
-      padding: 4px 5px !important;
-      line-height: 1.2 !important;
-      width: 100% !important;
+      display: table-cell !important;
+      vertical-align: middle !important;
+      text-align: center !important;
+      height: 28px !important;
+      padding: 6px 5px !important;
+      line-height: 1.15 !important;
+      width: 1% !important;
+      white-space: nowrap !important;
     }
     .cell-pdf-vleft {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      min-height: 27px !important;
-      padding: 4px 10px !important;
+      display: table-cell !important;
+      vertical-align: middle !important;
+      text-align: left !important;
+      height: 28px !important;
+      padding: 6px 10px !important;
       line-height: 1.2 !important;
       width: 100% !important;
-      text-align: left !important;
     }
 
     @media print {
@@ -3677,8 +3678,8 @@
               <div class="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100">
                 <button type="button" onclick="salinLinkUjianSiswa('${u.idUjian}', '${escapeHtml(u.judulUjian)}', '${escapeHtml(u.namaKelas)}', '${escapeHtml(u.namaMapel)}', '${escapeHtml(u.tokenUjian || '')}', ${Number(u.durasiMenit || 0)})"
                   class="bg-emerald-50 hover:bg-emerald-100 text-[#146c38] border border-emerald-200 text-xs font-extrabold py-2.5 px-2.5 rounded-xl cursor-pointer flex items-center justify-center gap-1.5">
-                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
-                  <span>Salin Link</span>
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  <span>Salin ke WA</span>
                 </button>
 
                 <button type="button" onclick="bukaHasilUjianGuru('${u.idUjian}')"
@@ -4033,18 +4034,17 @@
     function salinLinkUjianSiswa(idUjian, judulUjian, namaKelas, namaMapel, tokenUjian = "", durasiMenit = 0) {
       const baseUrl = window.location.origin + window.location.pathname;
       const link = `${baseUrl}?ujian=${encodeURIComponent(idUjian)}`;
-      const barisToken = tokenUjian ? `\n🔑 Token Ujian: *${tokenUjian}*` : "";
-      const barisTimer = durasiMenit > 0 ? `\n⏱️ Waktu Pengerjaan: *${durasiMenit} Menit*` : "";
-      const pesanWA = `Assalamu'alaikum Warahmatullahi Wabarakatuh.\nSilakan kerjakan *${judulUjian}* (${namaMapel} - Kelas ${namaKelas}) melalui link berikut:${barisToken}${barisTimer}\n\n${link}\n\n⚠️ *Perhatian:* Jangan keluar dari aplikasi/tab selama ujian berlangsung.`;
+      const barisDurasi = durasiMenit > 0 ? `\n⏱️ Durasi: ${durasiMenit} Menit` : "";
+      const pesanWA = `ULANGAN ONLINE — MTs EL-SYARIEF\nMapel: ${namaMapel}\nKelas: ${namaKelas}\nMateri: ${judulUjian}${barisDurasi}\n\nSilakan klik tautan berikut untuk mengerjakan soal:\n${link}`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pesanWA).then(() => {
-          showToast("Link ujian & pesan WhatsApp berhasil disalin!");
+          showToast("Pesan & link ujian WhatsApp berhasil disalin!");
         }).catch(() => {
-          prompt("Salin link ujian di bawah ini:", link);
+          prompt("Salin pesan & link ujian di bawah ini:", pesanWA);
         });
       } else {
-        prompt("Salin link ujian di bawah ini:", link);
+        prompt("Salin pesan & link ujian di bawah ini:", pesanWA);
       }
     }
 
